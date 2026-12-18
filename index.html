@@ -1,1 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scrapy — Buy & Sell Scrap Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand"><img scr="scrappy.jpg" alt="scrapy" style =" width:10px; height: 10px;"></div>
+      <div class="menu" id="menu">
+        <a href="#home" data-route><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#buy" data-route><i class="fa-solid fa-bag-shopping"></i> Buy</a>
+        <a href="#sell" data-route>Sell</a>
+        <a href="#diy" data-route>Customised DIY</a>
+        <a href="#about" data-route>About</a>
+        <a href="#login" data-route id="loginLink">Login<i class="fa-solid fa-circle-user"></i></a>
+        <a href="#logout" id="logoutLink" style="display:none">Logout</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <!-- Home -->
+    <section id="home" class="active">
+      <div class="hero">
+        <h1>Turn unwanted scrap into value — responsibly.</h1>
+        <p class="muted">Scrapy connects households and collectors so recyclable and reusable materials find a new life.</p>
+        <div style="margin-top:12px">
+          <a class="btn" href="#sell">Sell Scrap</a>
+          <a class="btn secondary" href="#buy">Find Scrap to Buy</a>
+        </div>
+      </div>
+      <h2 style="margin-top:22px">Popular categories &#9850;</h2>
+      <div class="grid grid-3" id="popularCats"></div>
+      <div class="card" style="margin-top:22px">
+        <h3>Sample price ranges by weight</h3>
+        <p class="notice">Note: These are placeholder values; adjust to your local market.</p>
+        <table id="priceTable">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price/kg</th>
+              <th>Typical Range</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Buy -->
+    <section id="buy">
+      <h2>Browse available scrap<i class="fa-solid fa-cart-shopping"></i></h2>
+      <p class="muted">Filter by category and location. Listings are examples; wire up to your backend later.</p>
+      <div class="card">
+        <div class="row">
+          <div class="col-4">
+            <label>Category</label>
+            <select id="buyCategory">
+                <option value="">All</option>
+                <option>Metal</option>
+                <option>Paper</option>
+                <option>Plastic</option>
+                <option>E-waste</option>
+                <option>Glass</option>
+                <option>Textile</option>
+                <option>Wood</option>
+                <option>Cardboard</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label>City</label>
+              <input id="buyCity" placeholder="e.g., Pune" />
+            </div>
+            <div class="col-4" style="display:flex; align-items:flex-end">
+              <button class="btn" id="applyBuyFilters">Apply</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-3" id="buyList" style="margin-top:16px"></div>
+      </section>
+      <!-- Sell -->
+      <section id="sell">
+        <h2>Sell your scrap</h2>
+        <p class="muted">Enter details and get an instant estimate based on weight and item type.</p>
+        <div class="card">
+          <form id="sellForm">
+            <div class="row">
+              <div class="col-6">
+                <label>Item type</label>
+                <select name="type" required>
+                  <option>Metal</option>
+                  <option>Paper</option>
+                  <option>Plastic</option>
+                  <option>E-waste</option>
+                  <option>Glass</option>
+                  <option>Textile</option>
+                  <option>Wood</option>
+                  <option>Cardboard</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label>Weight (kg)</label>
+                <input type="number" step="0.1" min="0" name="weight" placeholder="e.g., 12.5" required />
+              </div>
+              <div class="col-6">
+                <label>Your city</label>
+                <input name="city" placeholder="e.g., Jaipur" required />
+              </div>
+              <div class="col-6">
+                <label>Pickup or drop-off</label>
+                <select name="mode">
+                  <option>Pickup</option>
+                  <option>Drop-off</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="images">Add Images</label>
+                <input type="file" name="imag" id="images" accept="image/*" multiple>
+              </div>
+              <div class="col-12">
+                <label>Description (optional)</label>
+                <textarea name="desc" rows="3" placeholder="Briefly describe the condition, quantities, etc."></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:12px">
+              <button type="submit" class="btn">Get Estimate</button>
+              <button type="button" id="clearSell" class="btn secondary">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div id="estimateCard" class="card" style="display:none; margin-top:16px"></div>
+      </section>
+      <!-- DIY -->
+      <section id="diy">
+        <h2>Customised DIY ideas</h2>
+        <p class="muted">Repurpose materials into something useful. Add your own ideas later.</p>
+        <div class="grid grid-3" id="diyGrid"></div>
+        <div id="diyCard" class="card" style="display:none; margin-top:16px"></div>
+
+      </section>
+      <!-- About -->
+      <section id="about">
+        <div class="card">
+          <h2>About Scrapy</h2>
+          <p>Scrapy is a simple marketplace that connects people who want to sell scrap with collectors and recyclers who can reuse or process it. Our goals:</p>
+          <ul>
+            <li>Reduce landfill waste by enabling responsible recycling and reuse.</li>
+            <li>Offer transparent, weight-based pricing estimates.</li>
+            <li>Provide convenient pickup or drop-off options.</li>
+          </ul>
+          <p class="notice">This is a basic prototype. Replace placeholders with your real data, authentication, and backend.</p>
+        </div>
+      </section>
+      <!-- Login -->
+      <section id="login" style="background-color:  #b2dafb;">
+         <div id="logincard">
+        <div class="logincardside"></div>
+        <div class="vcard">
+        <h2>Login</h2>
+        <p class="muted">Please enter your details</p>
+          <form id="loginForm">
+            <div class="row">
+              <div class="col-6">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="col-6">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required />
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn" type="submit">Login</button>
+            </div>
+            <p class="notice" style="margin-top:10px">Use any email/password. This just toggles a session flag.</p>
+          </form>
+        </div>
+        <div class="logincardside"></div>
+         </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong>goScrapy</strong><br />
+          <span class="muted">Buy & sell scrap for recycling and reuse.</span>
+        </div>
+        <div>
+          <strong>Contact</strong><br />
+          <span><a href="scrapy@gmail.com"><i class="fa-solid fa-envelope"></i></a></span>
+          <span><a href="scrapy@facebook.com"><i class="fa-brands fa-facebook"></i></a></span>
+          <span><a href="scrapy@linkedin.com"><i class="fa-brands fa-linkedin"></i></a><br></span>
+          <span><i class="fa-solid fa-phone">+91 90000 00000</i><br></span>
+          <span><i class="fa-solid fa-location-dot"></i>100 Green Lane, Eco Park, IN</span>
+        </div>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

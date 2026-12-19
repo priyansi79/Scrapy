@@ -1,13 +1,13 @@
 // Price Data
 const pricePerKg = {
-  Metal: { price: 45, range: "₹35–₹60/kg" ,image: "metal.png"},
-  Paper: { price: 10, range: "₹7–₹15/kg" ,image:"paper.png"},
-  Plastic: { price: 12, range: "₹8–₹20/kg" , image: "plastic.png"},
-  "E-waste": { price: 80, range: "₹60–₹120/kg", image:"E-waste.png"},
-  Glass: { price: 4, range: "₹2–₹8/kg" , image: "Glass.png"},
-  Textile: { price: 6, range: "₹4–₹12/kg" ,image:"Textile.png"},
-  Wood: {price: 20,range: "₹18–₹25/kg",image: "Wood.png"},
-  Cardboard: {price: 12,range: "₹10–₹18/kg",image: "Cardboard.png"}
+  Metal: { price: 45, range: "₹35–₹60/kg" ,image: "images/metal.png"},
+  Paper: { price: 10, range: "₹7–₹15/kg" ,image:"images/paper.png"},
+  Plastic: { price: 12, range: "₹8–₹20/kg" , image: "images/plastic.png"},
+  "E-waste": { price: 80, range: "₹60–₹120/kg", image:"images/E-waste.png"},
+  Glass: { price: 4, range: "₹2–₹8/kg" , image: "images/Glass.png"},
+  Textile: { price: 6, range: "₹4–₹12/kg" ,image:"images/Textile.png"},
+  Wood: {price: 20,range: "₹18–₹25/kg",image: "images/Wood.png"},
+  Cardboard: {price: 12,range: "₹10–₹18/kg",image: "images/Cardboard.png"}
 
 };
 
@@ -262,41 +262,41 @@ const diyIdeas = [
     materials: "Plastic",
     steps: "Cut, paint, hang with rope.",
     difficulty: "Easy",
-    image:"planter.png"
+    image:"images/planter.png"
   },
   {
     title: "Newspaper seed pots",
     materials: "Paper",
     steps: "Fold into cups, fill with soil.",
     difficulty: "Easy",
-    image:"nwspot.png"
+    image:"images/nwspot.png"
   },
   {
     title: "Circuit art panel",
     materials: "E-waste",
     steps: "Arrange PCB pieces as mosaic.",
     difficulty: "Medium",
-    image:"circuit.png"
+    image:"images/circuit.png"
   },
   {
     title: "Glass lantern",
     materials: "Glass",
     steps: "Clean jar, add LED, wire handle.",
     difficulty: "Easy",
-    image:"lantern.png"
+    image:"images/lantern.png"
   },
   {
     title: "Rag rug",
     materials: "Textile",
     steps: "Braid strips, stitch into spiral.",
     difficulty: "Medium",
-    image:"rag.png"
+    image:"images/rag.png"
   },
   {
     title: "Metal can pencil holder",
     materials: "Metal",
     steps: "Deburr edge, paint, felt base.",
     difficulty: "Easy",
-    image:"penholder.png"
+    image:"images/penholder.png"
   }
 ];
